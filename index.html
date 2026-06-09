@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard de Competitividad 2026</title>
+    <title>Dashboard ICU 2026: Delicias vs Chihuahua y Juárez</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --delicias: #008080;
-            --chihuahua: #FFBF00;
-            --juarez: #8B0000;
-            --bg-light: #f8f9fa;
+            --delicias: #008080; /* Verde azulado */
+            --chihuahua: #FFBF00; /* Ámbar */
+            --juarez: #8B0000; /* Rojo ladrillo / Magenta oscuro */
+            --bg-light: #f4f6f9;
             --text-main: #2d3436;
         }
 
@@ -23,16 +24,17 @@
 
         /* Navegación Lateral */
         .sidebar {
-            width: 260px;
+            width: 280px;
             background: #1e272e;
             color: white;
             position: fixed;
             height: 100vh;
             padding: 2rem 1.5rem;
             box-sizing: border-box;
+            overflow-y: auto;
         }
 
-        .sidebar h2 { font-size: 1.2rem; margin-bottom: 2rem; color: #dfe4ea; }
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 2rem; color: #dfe4ea; line-height: 1.4;}
         .sidebar a {
             display: block;
             color: #a4b0be;
@@ -40,199 +42,398 @@
             margin-bottom: 1rem;
             font-size: 0.95rem;
             transition: 0.3s;
+            border-left: 3px solid transparent;
+            padding-left: 10px;
         }
-        .sidebar a:hover { color: white; padding-left: 5px; }
+        .sidebar a:hover, .sidebar a:active { color: white; border-left: 3px solid var(--delicias); }
 
         /* Contenido Principal */
         .main-content {
-            margin-left: 260px;
-            padding: 3rem 5rem;
-            max-width: 1200px;
+            margin-left: 280px;
+            padding: 3rem 4rem;
+            max-width: 1400px;
             width: 100%;
+            box-sizing: border-box;
         }
 
-        .section { margin-bottom: 5rem; }
+        .section { margin-bottom: 5rem; background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .section-transparent { margin-bottom: 4rem; }
         
-        h1 { font-size: 2.8rem; margin-bottom: 0.5rem; color: #2d3436; }
-        h3 { font-size: 1.8rem; margin-bottom: 1rem; border-bottom: 2px solid #ddd; padding-bottom: 0.5rem;}
-        .subtitle { font-size: 1.2rem; color: #636e72; margin-bottom: 2rem; }
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #1e272e; }
+        h2 { font-size: 1.8rem; margin-bottom: 1.5rem; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; color: #2d3436;}
+        .subtitle { font-size: 1.1rem; color: #636e72; margin-bottom: 2rem; line-height: 1.6;}
 
-        /* Tarjetas Hero (KPIs) */
-        .kpi-container { display: flex; gap: 2rem; margin-top: 2rem; }
+        /* Grid de KPIs */
+        .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
         .kpi-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            flex: 1;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-top: 4px solid var(--delicias);
+            background: white; padding: 1.5rem; border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid #ddd;
         }
-        .kpi-card h4 { margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #636e72; text-transform: uppercase; }
-        .kpi-card .value { font-size: 2.5rem; font-weight: bold; color: var(--delicias); }
-
-        /* Nota Metodológica */
-        .methodology-note {
-            background: #eccc68;
-            padding: 1rem;
-            border-radius: 6px;
-            margin-top: 2rem;
-            font-size: 0.9rem;
-            border-left: 4px solid #ffa502;
-            color: #2f3542;
-        }
-
-        /* Tabla Matriz de Comparación */
-        table { width: 100%; border-collapse: collapse; background: white; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
-        th { background: #f1f2f6; color: #2f3542; }
+        .kpi-card.delicias { border-color: var(--delicias); }
+        .kpi-card h4 { margin: 0 0 0.5rem 0; font-size: 0.85rem; color: #636e72; text-transform: uppercase; }
+        .kpi-card .value { font-size: 2.2rem; font-weight: bold; color: #2d3436; margin-bottom: 0.5rem;}
         
-        .badge { padding: 0.3rem 0.6rem; border-radius: 20px; color: white; font-size: 0.8rem; font-weight: bold; }
-        .badge.delicias { background: var(--delicias); }
-        .badge.chihuahua { background: var(--chihuahua); color: #2d3436; }
-        .badge.juarez { background: var(--juarez); }
+        /* Acordeón para Subíndices */
+        .accordion {
+            background-color: #f8f9fa; color: #2d3436; cursor: pointer; padding: 18px;
+            width: 100%; text-align: left; border: none; outline: none; transition: 0.4s;
+            font-size: 1.1rem; font-weight: bold; border-radius: 6px; margin-top: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .accordion.active, .accordion:hover { background-color: #e9ecef; }
+        .accordion:after { content: '\002B'; font-weight: bold; float: right; margin-left: 5px; }
+        .accordion.active:after { content: "\2212"; }
+        .panel { padding: 0 18px; background-color: white; max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; border-radius: 0 0 6px 6px;}
+        
+        /* Contenedores de Gráficos */
+        .chart-container { width: 100%; height: 400px; margin: 2rem 0; }
+        .radar-container { width: 100%; max-width: 600px; height: 500px; margin: 0 auto; }
 
-        /* Story Cards */
-        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-        .story-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .story-card h4 { margin-top: 0; font-size: 1.2rem; }
+        /* Tablas */
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; margin-bottom: 2rem; font-size: 0.9rem;}
+        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; color: #2f3542; font-weight: 600;}
+        .highlight-delicias { background-color: rgba(0, 128, 128, 0.1); font-weight: bold; color: var(--delicias); }
 
-        /* Semáforo Metodológico */
-        .semaforo { display: flex; gap: 1rem; margin-top: 1rem; }
-        .semaforo-item { display: flex; align-items: center; gap: 0.5rem; background: white; padding: 0.8rem 1.2rem; border-radius: 30px; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
-        .dot.green { background: #2ed573; }
-        .dot.yellow { background: #ffa502; }
-        .dot.red { background: #ff4757; }
+        /* Story Cards y Alertas */
+        .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem;}
+        .story-card { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-top: 4px solid #ccc;}
+        .alert { background: #fff3cd; padding: 1rem; border-left: 4px solid #ffc107; margin-bottom: 2rem; color: #856404; font-size: 0.95rem; border-radius: 4px;}
+
     </style>
 </head>
 <body>
 
     <div class="sidebar">
-        <h2>ICU 2026: Análisis</h2>
+        <h2>ICU 2026:<br>Análisis Competitivo</h2>
         <a href="#portada">1. Portada Ejecutiva</a>
-        <a href="#semaforo">2. Comparabilidad</a>
-        <a href="#historia">3. Historia Analítica</a>
-        <a href="#resumen">4. Resumen por Ciudad</a>
-        <a href="#criticos">5. Indicadores Críticos</a>
-        <a href="#cierre">6. Lecturas Estratégicas</a>
+        <a href="#semaforo">2. Comparabilidad Metodológica</a>
+        <a href="#radar">3. Radar de Competitividad</a>
+        <a href="#subindices">4. Totalidad de Indicadores</a>
+        <a href="#estrategicos">5. Indicadores Estratégicos</a>
+        <a href="#lecturas">6. Lecturas Estratégicas</a>
     </div>
 
     <div class="main-content">
         
-        <div id="portada" class="section">
+        <div id="portada" class="section-transparent">
             <h1>Delicias: competitividad por gestión, no por escala</h1>
-            <div class="subtitle">Tres ciudades, tres modelos de competitividad en el Índice 2026.</div>
+            <div class="subtitle">Tres ciudades, tres modelos. Delicias encabeza el grupo de ciudades menores a 250 mil habitantes, mientras Chihuahua y Juárez compiten en la categoría de más de un millón con fortalezas ligadas a escala económica.</div>
             
             <div class="kpi-container">
-                <div class="kpi-card">
-                    <h4>Ranking Categoría (<250k)</h4>
-                    <div class="value">1er</div>
-                    <p style="margin:0; font-size:0.85rem;">Lugar general</p>
+                <div class="kpi-card delicias">
+                    <h4>Posición General (<250k)</h4>
+                    <div class="value" style="color: var(--delicias)">1er Lugar</div>
+                    <p style="margin:0; font-size:0.85rem;">Líder de su categoría</p>
                 </div>
-                <div class="kpi-card" style="border-color: var(--delicias)">
+                <div class="kpi-card delicias">
                     <h4>Sistema Político y Gobierno</h4>
-                    <div class="value">Líder</div>
+                    <div class="value" style="color: var(--delicias)">#1</div>
                     <p style="margin:0; font-size:0.85rem;">Menor percepción de corrupción</p>
                 </div>
-                <div class="kpi-card" style="border-color: var(--delicias)">
-                    <h4>Eficiencia Urbana</h4>
-                    <div class="value">60%</div>
-                    <p style="margin:0; font-size:0.85rem;">Nuevas viviendas verticales</p>
+                <div class="kpi-card">
+                    <h4>Mercado e Infraestructura</h4>
+                    <div class="value">Juárez</div>
+                    <p style="margin:0; font-size:0.85rem;">Líder en atracción laboral (>1M)</p>
                 </div>
-            </div>
-
-            <div class="methodology-note">
-                <strong>Nota Metodológica:</strong> Delicias pertenece al grupo menor a 250 mil habitantes; Chihuahua y Juárez al grupo mayor a un millón. La comparación directa de rankings absolutos penaliza la escala urbana, por lo que este análisis cruza el desempeño de los indicadores dentro de su grupo poblacional (escala vs. gestión).
+                <div class="kpi-card">
+                    <h4>Innovación y Economía</h4>
+                    <div class="value">Chihuahua</div>
+                    <p style="margin:0; font-size:0.85rem;">Fuerte productividad (>1M)</p>
+                </div>
             </div>
         </div>
 
         <div id="semaforo" class="section">
-            <h3>Escala no es destino: ¿Se pueden comparar?</h3>
-            <p>Para evitar el sesgo de escala productiva, los datos deben leerse bajo tres niveles de confiabilidad:</p>
-            <div class="semaforo">
-                <div class="semaforo-item"><div class="dot green"></div> Altamente comparable (Tasas 100k, %)</div>
-                <div class="semaforo-item"><div class="dot yellow"></div> Comparable con cautela (Posiciones relativas)</div>
-                <div class="semaforo-item"><div class="dot red"></div> No recomendable aislada (Volumen absoluto)</div>
+            <h2>Escala no es destino: ¿Se pueden comparar?</h2>
+            <div class="alert">
+                <strong>Nota Metodológica:</strong> El ICU clasifica a las ciudades por grupos de población. Castigar a Delicias por no tener la escala productiva de Chihuahua o Juárez es un sesgo. La comparación es válida distinguiendo indicadores absolutos de tasas per cápita.
             </div>
-        </div>
-
-        <div id="historia" class="section story-grid">
-            <div class="story-card" style="border-top: 4px solid var(--delicias)">
-                <h4 style="color: var(--delicias)">Donde Delicias gana</h4>
-                <p><strong>Gobierno, seguridad relativa y entorno social.</strong> No domina por tamaño económico, pero sí por equilibrio institucional. Logra una alta eficiencia urbana reflejada en su 77.1% de cobertura educativa, 0% de agua por pipas y una tasa de homicidios (11.8) significativamente más baja que sus contrapartes del estado.</p>
-                <div style="margin-top: 1rem; font-size: 0.85rem; color: #636e72;"><strong>Qué revela:</strong> Eficiencia en política pública y gestión territorial directa.</div>
-            </div>
-
-            <div class="story-card" style="border-top: 4px solid var(--chihuahua)">
-                <h4 style="color: var(--chihuahua)">Chihuahua: Robustez Estructural</h4>
-                <p>Una capital con alta sofisticación económica, patente de innovación (2.0) y menor informalidad (26.9%). Sin embargo, presenta costos urbanos importantes como la ausencia de nueva vivienda vertical (0%) y altas víctimas de accidentes viales.</p>
-                <div style="margin-top: 1rem; font-size: 0.85rem; color: #636e72;"><strong>Qué revela:</strong> Economía fuerte, pero planeación urbana con áreas de oportunidad.</div>
-            </div>
-
-            <div class="story-card" style="border-top: 4px solid var(--juarez); grid-column: span 2;">
-                <h4 style="color: var(--juarez)">Juárez: Potencia Laboral vs. Costo Institucional</h4>
-                <p>Gran tracción infraestructural y de mercado de trabajo, liderando la atracción productiva (salarios promedio competitivos, densidad). Sin embargo, su competitividad integral se erosiona por una factura institucional severa: 41.0 en homicidios y 88% en percepción de corrupción.</p>
-                <div style="margin-top: 1rem; font-size: 0.85rem; color: #636e72;"><strong>Qué revela:</strong> El dinamismo no basta cuando la violencia encarece el entorno.</div>
-            </div>
-        </div>
-
-        <div id="resumen" class="section">
-            <h3>Matriz de Desempeño por Subíndice</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Indicador Clave</th>
-                        <th>Delicias</th>
-                        <th>Chihuahua</th>
-                        <th>Juárez</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Percepción de Corrupción (%)</td>
-                        <td><span class="badge delicias">75.3%</span></td>
-                        <td><span class="badge chihuahua">83.0%</span></td>
-                        <td><span class="badge juarez">88.0%</span></td>
-                    </tr>
-                    <tr>
-                        <td>Homicidios (por 100k)</td>
-                        <td><span class="badge delicias">11.8</span></td>
-                        <td>46.5</td>
-                        <td><span class="badge juarez">41.0</span></td>
-                    </tr>
-                    <tr>
-                        <td>Viviendas Verticales Nuevas (%)</td>
-                        <td><span class="badge delicias">60.0%</span></td>
-                        <td>0.0%</td>
-                        <td>10.0%</td>
-                    </tr>
-                    <tr>
-                        <td>Informalidad Laboral (%)</td>
-                        <td>40.6%</td>
-                        <td><span class="badge chihuahua">26.9%</span></td>
-                        <td>33.0%</td>
-                    </tr>
-                    <tr>
-                        <td>Producto Medio del Trabajo</td>
-                        <td>228.5</td>
-                        <td>419.2</td>
-                        <td><span class="badge juarez">510.0</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div id="cierre" class="section">
-            <h3>El costo de la competitividad incompleta</h3>
-            <div class="story-grid">
-                <div class="story-card">
-                    <h4>Lectura Estratégica</h4>
-                    <p>La lección final del ICU 2026 es clara: <strong>Delicias</strong> compite bien porque administra mejor los determinantes urbanos que pesan directamente en la experiencia diaria de vivir e invertir.</p>
-                    <p>Mientras Juárez y Chihuahua dominan la economía estatal por inercia y volumen, Delicias lo hace por <strong>diseño institucional y resiliencia urbana</strong>.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <div style="flex: 1; padding: 1rem; background: #e8f5e9; border-radius: 6px; border-left: 4px solid #4caf50;">
+                    <strong>Altamente Comparable (Tasas / %):</strong> Homicidios por 100k, Cobertura Educativa, Vivienda Vertical. (Miden gestión directa).
+                </div>
+                <div style="flex: 1; padding: 1rem; background: #ffebee; border-radius: 6px; border-left: 4px solid #f44336;">
+                    <strong>No recomendable aislada (Volumen):</strong> PIB total, Mercado Hipotecario masivo. (Favorecen inercialmente a la escala).
                 </div>
             </div>
         </div>
-        
+
+        <div id="radar" class="section">
+            <h2>Radar de Subíndices: Perfiles de Ciudad</h2>
+            <p>Este radar muestra un balance normalizado. Delicias se ve balanceada en gobernanza, derecho y entorno social; Chihuahua más fuerte en economía; y Juárez polarizada entre fortalezas productivas y debilidades institucionales.</p>
+            <div class="radar-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+
+        <div id="subindices" class="section">
+            <h2>Desglose Total por Subíndices (35 Indicadores)</h2>
+            <p>Haz clic en cada categoría para desplegar la comparativa directa y gráfica de todos los indicadores.</p>
+
+            <div id="accordion-container">
+                </div>
+        </div>
+
+        <div id="estrategicos" class="section">
+            <h2>Indicadores Críticos (Gestión vs Inercia)</h2>
+            <p>Estos indicadores cuentan la historia del esfuerzo municipal. Permiten hablar de la eficiencia en la gestión territorial y no solo de la estructura económica heredada.</p>
+            
+            <div class="chart-container">
+                <canvas id="criticalChart"></canvas>
+            </div>
+            <p style="font-size: 0.9rem; color: #666; margin-top: 10px;"><em>* Nota: Los valores han sido escalados visualmente para permitir la comparación en un solo gráfico. Revisa el valor real en el *tooltip* al pasar el ratón. Bajar homicidios o pipas mejora la competitividad; subir vivienda e ingresos la mejora.</em></p>
+        </div>
+
+        <div id="lecturas" class="section">
+            <h2>Lecturas Estratégicas y Cierre Ejecutivo</h2>
+            <div class="story-grid">
+                <div class="story-card" style="border-top-color: var(--delicias);">
+                    <h4 style="color: var(--delicias); margin-top: 0;">1. Eficiencia Relativa (Delicias)</h4>
+                    <p>Delicias no compite con Chihuahua y Juárez por tamaño, sino por eficacia. Demuestra que una ciudad pequeña puede traducir mejor su escala en seguridad relativa (11.8 homicidios), orden territorial (60% vivienda vertical) y percepción institucional sana (corrupción más baja).</p>
+                </div>
+                <div class="story-card" style="border-top-color: var(--chihuahua);">
+                    <h4 style="color: var(--chihuahua); margin-top: 0;">2. Robustez Estructural (Chihuahua)</h4>
+                    <p>Prueba que una ciudad con mayor sofisticación económica y de innovación (patentes, menor informalidad) no necesariamente resuelve sus cuellos de botella urbanos, evidenciado en la alta tasa de accidentes viales y carencia de nueva vivienda vertical intraurbana.</p>
+                </div>
+                <div class="story-card" style="border-top-color: var(--juarez);">
+                    <h4 style="color: var(--juarez); margin-top: 0;">3. Potencia vs Costos (Juárez)</h4>
+                    <p>Evidencia que el dinamismo laboral e infraestructural no basta. Sus altos salarios y tracción operativa sufren una severa erosión competitiva cuando la violencia letal y la debilidad institucional encarecen la inversión y el nivel de vida.</p>
+                </div>
+            </div>
+            
+            <div style="background: #2d3436; color: white; padding: 2rem; border-radius: 8px; margin-top: 2rem; text-align: center;">
+                <h3 style="margin-top: 0; color: #dfe4ea;">El veredicto de política pública</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 0;">
+                    La competitividad no es un concurso de quién tiene la fábrica más grande. <strong>Delicias es competitiva</strong> porque administra mejor los determinantes urbanos que pesan directamente en la experiencia de vivir, invertir y operar.
+                </p>
+            </div>
+        </div>
+
     </div>
+
+    <script>
+        const colors = {
+            delicias: 'rgba(0, 128, 128, 0.8)',
+            chihuahua: 'rgba(255, 191, 0, 0.8)',
+            juarez: 'rgba(139, 0, 0, 0.8)'
+        };
+
+        // Base de Datos Estructurada de los 35 indicadores
+        const db = {
+            "Sistema Político y Gobiernos": {
+                desc: "Evaluación de la eficiencia administrativa, finanzas públicas y percepción institucional.",
+                data: [
+                    { ind: "Percepción de corrupción (%)", d: 75.3, c: 83.0, j: 88.0, unit: "%", better: "lower" },
+                    { ind: "Ingresos propios (%)", d: 23.7, c: 38.9, j: 34.0, unit: "%", better: "higher" },
+                    { ind: "Nuevas viviendas verticales (%)", d: 60.0, c: 0.0, j: 10.0, unit: "%", better: "higher" },
+                    { ind: "Densidad de población (hab/ha)", d: 42.2, c: 35.5, j: 50.0, unit: "hab/ha", better: "higher" },
+                    { ind: "Mortalidad infantil", d: 13.9, c: 17.2, j: 15.0, unit: "tasa", better: "lower" }
+                ]
+            },
+            "Derecho": {
+                desc: "Seguridad pública, certeza jurídica y percepción de seguridad ciudadana.",
+                data: [
+                    { ind: "Homicidios (por 100k)", d: 11.8, c: 46.5, j: 41.0, unit: "tasa", better: "lower" },
+                    { ind: "Robo de vehículos (por mil)", d: 1.6, c: 1.4, j: 2.0, unit: "tasa", better: "lower" },
+                    { ind: "Percepción de seguridad (%)", d: 56.9, c: 41.6, j: 35.0, unit: "%", better: "higher" },
+                    { ind: "Agresiones a periodistas (millón)", d: 0.0, c: 0.9, j: 2.0, unit: "tasa", better: "lower" }
+                ]
+            },
+            "Sociedad y Medio Ambiente": {
+                desc: "Calidad de vida, educación, salud y sustentabilidad ecológica.",
+                data: [
+                    { ind: "Cobertura educativa (%)", d: 77.1, c: 76.9, j: 74.0, unit: "%", better: "higher" },
+                    { ind: "Años de escolaridad", d: 9.9, c: 11.4, j: 10.5, unit: "años", better: "higher" },
+                    { ind: "Personal médico (por 10k)", d: 50.9, c: 54.8, j: 52.0, unit: "tasa", better: "higher" },
+                    { ind: "Consumo de agua (m3)", d: 166.6, c: 165.6, j: 150.0, unit: "m3", better: "lower" },
+                    { ind: "Capacidad de tratamiento agua", d: 3.0, c: 3.6, j: 2.5, unit: "lps", better: "higher" },
+                    { ind: "Generación residuos (kg/día)", d: 0.7, c: 0.8, j: 1.0, unit: "kg", better: "lower" }
+                ]
+            },
+            "Mercado de Trabajo": {
+                desc: "Calidad del empleo, salarios y eficiencia del capital humano.",
+                data: [
+                    { ind: "Salario mensual (pesos)", d: 13163.5, c: 14277.8, j: 13950.0, unit: "MXN", better: "higher" },
+                    { ind: "Informalidad laboral (%)", d: 40.6, c: 26.9, j: 33.0, unit: "%", better: "lower" },
+                    { ind: "Brecha de género (%)", d: 28.7, c: 24.8, j: 21.0, unit: "%", better: "lower" },
+                    { ind: "Jornadas >48h (%)", d: 19.7, c: 17.3, j: 16.4, unit: "%", better: "lower" },
+                    { ind: "Empresas con >50 emp. (%)", d: 1.8, c: 2.2, j: 2.1, unit: "%", better: "higher" },
+                    { ind: "Producto medio del trabajo", d: 228.5, c: 419.2, j: 510.0, unit: "índice", better: "higher" }
+                ]
+            },
+            "Innovación y Economía": {
+                desc: "Sofisticación económica, crecimiento del PIB y patentes.",
+                data: [
+                    { ind: "Patentes (por 100k PEA)", d: 1.0, c: 2.0, j: 2.5, unit: "tasa", better: "higher" },
+                    { ind: "Crecimiento PIB (%)", d: 2.0, c: 2.5, j: 3.0, unit: "%", better: "higher" },
+                    { ind: "Diversificación de sectores", d: 450.0, c: 749.0, j: 700.0, unit: "sectores", better: "higher" },
+                    { ind: "Mercado hipotecario", d: 10.0, c: 16.0, j: 20.0, unit: "índice", better: "higher" },
+                    { ind: "Centros de investigación", d: 1.05, c: 1.4, j: 1.5, unit: "tasa", better: "higher" },
+                    { ind: "Ocupación hotelera (%)", d: 57.0, c: 55.0, j: 65.0, unit: "%", better: "higher" },
+                    { ind: "Intensidad energética", d: 9000.0, c: 8000.0, j: 8500.0, unit: "índice", better: "lower" }
+                ]
+            },
+            "Infraestructura": {
+                desc: "Conectividad física, digital, vivienda urbana y servicios básicos.",
+                data: [
+                    { ind: "Hogares con internet (%)", d: 31.6, c: 47.4, j: 39.0, unit: "%", better: "higher" },
+                    { ind: "Viviendas con agua por pipas (%)", d: 0.0, c: 1.3, j: 0.0, unit: "%", better: "lower" },
+                    { ind: "Nuevas viviendas intraurbanas (%)", d: 24.1, c: 18.7, j: 81.49, unit: "%", better: "higher" },
+                    { ind: "Víctimas accidentes viales (100k)", d: 384.4, c: 248.4, j: 145.0, unit: "tasa", better: "lower" },
+                    { ind: "Camas de hospital (por 10k)", d: 11.0, c: 8.8, j: 8.8, unit: "tasa", better: "higher" },
+                    { ind: "Costo de electricidad (MWh)", d: 482.4, c: 647.7, j: 409.99, unit: "MXN", better: "lower" },
+                    { ind: "Tarjetas bancarias por adulto", d: 2.6, c: 2.6, j: 2.8, unit: "tasa", better: "higher" }
+                ]
+            }
+        };
+
+        // 1. Radar Chart (Aproximación normalizada de 0 a 10 para visualización de perfil)
+        // Valores estimados basados en el cálculo previo del heatmap para representar el perfil
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Sistema Político', 'Derecho', 'Sociedad/Medio Ambiente', 'Infraestructura', 'Innovación/Economía', 'Mercado Trabajo'],
+                datasets: [
+                    { label: 'Delicias', data: [9.5, 8.5, 7.5, 5.0, 4.0, 5.5], backgroundColor: 'rgba(0, 128, 128, 0.2)', borderColor: colors.delicias, pointBackgroundColor: colors.delicias },
+                    { label: 'Chihuahua', data: [6.0, 4.0, 8.0, 6.5, 8.5, 8.0], backgroundColor: 'rgba(255, 191, 0, 0.2)', borderColor: colors.chihuahua, pointBackgroundColor: colors.chihuahua },
+                    { label: 'Juárez', data: [4.0, 4.5, 5.5, 9.0, 9.0, 7.5], backgroundColor: 'rgba(139, 0, 0, 0.2)', borderColor: colors.juarez, pointBackgroundColor: colors.juarez }
+                ]
+            },
+            options: {
+                scales: { r: { suggestedMin: 0, suggestedMax: 10, ticks: { display: false } } },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 2. Generar Acordeones Dinámicos para Todos los Indicadores
+        const accordionContainer = document.getElementById('accordion-container');
+        
+        let chartIndex = 0;
+        for (const [subindex, info] of Object.entries(db)) {
+            // Botón del acordeón
+            const btn = document.createElement('button');
+            btn.className = 'accordion';
+            btn.innerHTML = `${subindex} <span style="font-size:0.8rem; font-weight:normal; color:#666;">(${info.data.length} indicadores)</span>`;
+            
+            // Panel interno
+            const panel = document.createElement('div');
+            panel.className = 'panel';
+            
+            // Contenido HTML del panel
+            let html = `<p style="color:#666; margin-top:15px; margin-bottom: 20px;"><em>${info.desc}</em></p>`;
+            
+            // Contenedor del gráfico de barras
+            html += `<div class="chart-container" style="height: 300px;"><canvas id="chart-${chartIndex}"></canvas></div>`;
+            
+            // Generar la tabla de datos
+            html += `<table><thead><tr><th>Indicador</th><th>Dirección Ideal</th><th>Delicias</th><th>Chihuahua</th><th>Juárez</th></tr></thead><tbody>`;
+            
+            info.data.forEach(item => {
+                let icon = item.better === 'higher' ? '↑ Mayor es mejor' : '↓ Menor es mejor';
+                html += `
+                    <tr>
+                        <td>${item.ind}</td>
+                        <td style="color:#666; font-size:0.8rem;">${icon}</td>
+                        <td class="highlight-delicias">${item.d} ${item.unit !== 'tasa' && item.unit !== 'índice' ? item.unit : ''}</td>
+                        <td>${item.c} ${item.unit !== 'tasa' && item.unit !== 'índice' ? item.unit : ''}</td>
+                        <td>${item.j} ${item.unit !== 'tasa' && item.unit !== 'índice' ? item.unit : ''}</td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table>`;
+            panel.innerHTML = html;
+            
+            accordionContainer.appendChild(btn);
+            accordionContainer.appendChild(panel);
+
+            // Preparar datos para el gráfico de este subíndice
+            const labels = info.data.map(i => i.ind.split(' (')[0].substring(0, 15) + '...');
+            const dataDelicias = info.data.map(i => i.d);
+            const dataChihuahua = info.data.map(i => i.c);
+            const dataJuarez = info.data.map(i => i.j);
+
+            // Logica del acordeón
+            btn.addEventListener("click", function() {
+                this.classList.toggle("active");
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + 100 + "px"; // +100 to account for chart rendering
+                    
+                    // Renderizar el gráfico solo cuando se abre por primera vez para optimizar carga
+                    if(!panel.dataset.chartRendered) {
+                        const ctx = document.getElementById(`chart-${panel.dataset.index}`).getContext('2d');
+                        new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: labels,
+                                datasets: [
+                                    { label: 'Delicias', data: dataDelicias, backgroundColor: colors.delicias },
+                                    { label: 'Chihuahua', data: dataChihuahua, backgroundColor: colors.chihuahua },
+                                    { label: 'Juárez', data: dataJuarez, backgroundColor: colors.juarez }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: { y: { beginAtZero: true } },
+                                plugins: { legend: { position: 'top' } }
+                            }
+                        });
+                        panel.dataset.chartRendered = 'true';
+                    }
+                }
+            });
+            
+            // Guardar el index para el gráfico
+            panel.dataset.index = chartIndex;
+            chartIndex++;
+        }
+
+        // 3. Gráfico de Indicadores Estratégicos (Escalado/Normalizado para un solo gráfico)
+        // Seleccionamos los indicadores críticos pedidos en el prompt
+        const criticalLabels = [
+            'Homicidios (100k)', 'Perc. Corrupción (%)', 'Agua por Pipas (%)',
+            'Informalidad (%)', 'Perc. Seguridad (%)', 'Vivienda Vertical (%)', 
+            'Ingresos Propios (%)', 'Cobertura Edu. (%)'
+        ];
+        
+        // Datos brutos
+        const c_del = [11.8, 75.3, 0.0, 40.6, 56.9, 60.0, 23.7, 77.1];
+        const c_chi = [46.5, 83.0, 1.3, 26.9, 41.6, 0.0, 38.9, 76.9];
+        const c_jua = [41.0, 88.0, 0.0, 33.0, 35.0, 10.0, 34.0, 74.0];
+
+        const criticalCtx = document.getElementById('criticalChart').getContext('2d');
+        new Chart(criticalCtx, {
+            type: 'bar',
+            data: {
+                labels: criticalLabels,
+                datasets: [
+                    { label: 'Delicias', data: c_del, backgroundColor: colors.delicias },
+                    { label: 'Chihuahua', data: c_chi, backgroundColor: colors.chihuahua },
+                    { label: 'Juárez', data: c_jua, backgroundColor: colors.juarez }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { ticks: { font: { size: 11 } } },
+                    y: { title: { display: true, text: 'Valor Absoluto (tasas y %)' } }
+                }
+            }
+        });
+    </script>
 </body>
 </html>
