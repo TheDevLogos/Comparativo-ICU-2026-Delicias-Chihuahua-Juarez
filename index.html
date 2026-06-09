@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Competitividad 2026</title>
+    <style>
+        :root {
+            --delicias: #008080;
+            --chihuahua: #FFBF00;
+            --juarez: #8B0000;
+            --bg-light: #f8f9fa;
+            --text-main: #2d3436;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        /* Navegación Lateral */
+        .sidebar {
+            width: 260px;
+            background: #1e272e;
+            color: white;
+            position: fixed;
+            height: 100vh;
+            padding: 2rem 1.5rem;
+            box-sizing: border-box;
+        }
+
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 2rem; color: #dfe4ea; }
+        .sidebar a {
+            display: block;
+            color: #a4b0be;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        .sidebar a:hover { color: white; padding-left: 5px; }
+
+        /* Contenido Principal */
+        .main-content {
+            margin-left: 260px;
+            padding: 3rem 5rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .section { margin-bottom: 5rem; }
+        
+        h1 { font-size: 2.8rem; margin-bottom: 0.5rem; color: #2d3436; }
+        h3 { font-size: 1.8rem; margin-bottom: 1rem; border-bottom: 2px solid #ddd; padding-bottom: 0.5rem;}
+        .subtitle { font-size: 1.2rem; color: #636e72; margin-bottom: 2rem; }
+
+        /* Tarjetas Hero (KPIs) */
+        .kpi-container { display: flex; gap: 2rem; margin-top: 2rem; }
+        .kpi-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            flex: 1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--delicias);
+        }
+        .kpi-card h4 { margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #636e72; text-transform: uppercase; }
+        .kpi-card .value { font-size: 2.5rem; font-weight: bold; color: var(--delicias); }
+
+        /* Nota Metodológica */
+        .methodology-note {
+            background: #eccc68;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            border-left: 4px solid #ffa502;
+            color: #2f3542;
+        }
+
+        /* Tabla Matriz de Comparación */
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f1f2f6; color: #2f3542; }
+        
+        .badge { padding: 0.3rem 0.6rem; border-radius: 20px; color: white; font-size: 0.8rem; font-weight: bold; }
+        .badge.delicias { background: var(--delicias); }
+        .badge.chihuahua { background: var(--chihuahua); color: #2d3436; }
+        .badge.juarez { background: var(--juarez); }
+
+        /* Story Cards */
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .story-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .story-card h4 { margin-top: 0; font-size: 1.2rem; }
+
+        /* Semáforo Metodológico */
+        .semaforo { display: flex; gap: 1rem; margin-top: 1rem; }
+        .semaforo-item { display: flex; align-items: center; gap: 0.5rem; background: white; padding: 0.8rem 1.2rem; border-radius: 30px; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.green { background: #2ed573; }
+        .dot.yellow { background: #ffa502; }
+        .dot.red { background: #ff4757; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>ICU 2026: Análisis</h2>
+        <a href="#portada">1. Portada Ejecutiva</a>
+        <a href="#semaforo">2. Comparabilidad</a>
+        <a href="#historia">3. Historia Analítica</a>
+        <a href="#resumen">4. Resumen por Ciudad</a>
+        <a href="#criticos">5. Indicadores Críticos</a>
+        <a href="#cierre">6. Lecturas Estratégicas</a>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="portada" class="section">
+            <h1>Delicias: competitividad por gestión, no por escala</h1>
+            <div class="subtitle">Tres ciudades, tres modelos de competitividad en el Índice 2026.</div>
+            
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <h4>Ranking Categoría (<250k)</h4>
+                    <div class="value">1er</div>
+                    <p style="margin:0; font-size:0.85rem;">Lugar general</p>
+                </div>
+                <div class="kpi-card" style="border-color: var(--delicias)">
+                    <h4>Sistema Político y Gobierno</h4>
+                    <div class="value">Líder</div>
+                    <p style="margin:0; font-size:0.85rem;">Menor percepción de corrupción</p>
+                </div>
+                <div class="kpi-card" style="border-color: var(--delicias)">
+                    <h4>Eficiencia Urbana</h4>
+                    <div class="value">60%</div>
+                    <p style="margin:0; font-size:0.85rem;">Nuevas viviendas verticales</p>
+                </div>
+            </div>
+
+            <div class="methodology-note">
+                <strong>Nota Metodológica:</strong> Delicias pertenece al grupo menor a 250 mil habitantes; Chihuahua y Juárez al grupo mayor a un millón. La comparación directa de rankings absolutos penaliza la escala urbana, por lo que este análisis cruza el desempeño de los indicadores dentro de su grupo poblacional (escala vs. gestión).
+            </div>
+        </div>
+
+        <div id="semaforo" class="section">
+            <h3>Escala no es destino: ¿Se pueden comparar?</h3>
+            <p>Para evitar el sesgo de escala productiva, los datos deben leerse bajo tres niveles de confiabilidad:</p>
+            <div class="semaforo">
+                <div class="semaforo-item"><div class="dot green"></div> Altamente comparable (Tasas 100k, %)</div>
+                <div class="semaforo-item"><div class="dot yellow"></div> Comparable con cautela (Posiciones relativas)</div>
+                <div class="semaforo-item"><div class="dot red"></div> No recomendable aislada (Volumen absoluto)</div>
+            </div>
+        </div>
+
+        <div id="historia" class="section story-grid">
+            <div class="story-card" style="border-top: 4px solid var(--delicias)">
+                <h4 style="color: var(--delicias)">Donde Delicias gana</h4>
+                <p><strong>Gobierno, seguridad relativa y entorno social.</strong> No domina por tamaño económico, pero sí por equilibrio institucional. Logra una alta eficiencia urbana reflejada en su 77.1% de cobertura educativa, 0% de agua por pipas y una tasa de homicidios (11.8) significativamente más baja que sus contrapartes del estado.</p>
+                <div style="margin-top: 1rem; font-size: 0.85rem; color: #636e72;"><strong>Qué revela:</strong> Eficiencia en política pública y gestión territorial directa.</div>
+            </div>
+
+            <div class="story-card" style="border-top: 4px solid var(--chihuahua)">
+                <h4 style="color: var(--chihuahua)">Chihuahua: Robustez Estructural</h4>
+                <p>Una capital con alta sofisticación económica, patente de innovación (2.0) y menor informalidad (26.9%). Sin embargo, presenta costos urbanos importantes como la ausencia de nueva vivienda vertical (0%) y altas víctimas de accidentes viales.</p>
+                <div style="margin-top: 1rem; font-size: 0.85rem; color: #636e72;"><strong>Qué revela:</strong> Economía fuerte, pero planeación urbana con áreas de oportunidad.</div>
+            </div>
+
+            <div class="story-card" style="border-top: 4px solid var(--juarez); grid-column: span 2;">
+                <h4 style="color: var(--juarez)">Juárez: Potencia Laboral vs. Costo Institucional</h4>
+                <p>Gran tracción infraestructural y de mercado de trabajo, liderando la atracción productiva (salarios promedio competitivos, densidad). Sin embargo, su competitividad integral se erosiona por una factura institucional severa: 41.0 en homicidios y 88% en percepción de corrupción.</p>
+                <div style="margin-top: 1rem; font-size: 0.85rem; color: #636e72;"><strong>Qué revela:</strong> El dinamismo no basta cuando la violencia encarece el entorno.</div>
+            </div>
+        </div>
+
+        <div id="resumen" class="section">
+            <h3>Matriz de Desempeño por Subíndice</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Indicador Clave</th>
+                        <th>Delicias</th>
+                        <th>Chihuahua</th>
+                        <th>Juárez</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Percepción de Corrupción (%)</td>
+                        <td><span class="badge delicias">75.3%</span></td>
+                        <td><span class="badge chihuahua">83.0%</span></td>
+                        <td><span class="badge juarez">88.0%</span></td>
+                    </tr>
+                    <tr>
+                        <td>Homicidios (por 100k)</td>
+                        <td><span class="badge delicias">11.8</span></td>
+                        <td>46.5</td>
+                        <td><span class="badge juarez">41.0</span></td>
+                    </tr>
+                    <tr>
+                        <td>Viviendas Verticales Nuevas (%)</td>
+                        <td><span class="badge delicias">60.0%</span></td>
+                        <td>0.0%</td>
+                        <td>10.0%</td>
+                    </tr>
+                    <tr>
+                        <td>Informalidad Laboral (%)</td>
+                        <td>40.6%</td>
+                        <td><span class="badge chihuahua">26.9%</span></td>
+                        <td>33.0%</td>
+                    </tr>
+                    <tr>
+                        <td>Producto Medio del Trabajo</td>
+                        <td>228.5</td>
+                        <td>419.2</td>
+                        <td><span class="badge juarez">510.0</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="cierre" class="section">
+            <h3>El costo de la competitividad incompleta</h3>
+            <div class="story-grid">
+                <div class="story-card">
+                    <h4>Lectura Estratégica</h4>
+                    <p>La lección final del ICU 2026 es clara: <strong>Delicias</strong> compite bien porque administra mejor los determinantes urbanos que pesan directamente en la experiencia diaria de vivir e invertir.</p>
+                    <p>Mientras Juárez y Chihuahua dominan la economía estatal por inercia y volumen, Delicias lo hace por <strong>diseño institucional y resiliencia urbana</strong>.</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
